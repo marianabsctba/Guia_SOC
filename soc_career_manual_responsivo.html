@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SOC CAREER MANUAL — MARIANA BS</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=VT323&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --black:#080a08;
+  --green:#39ff5a;
+  --green-dim:#1a6e2a;
+  --green-faint:rgba(57,255,90,0.06);
+  --amber:#ffb830;
+  --red:#ff3c3c;
+  --blue:#3cf0ff;
+  --white:#e8ffe8;
+  --grey:#1e2e1e;
+  --line:rgba(57,255,90,0.18);
+  --font:'Courier Prime',monospace;
+  --font-d:'Special Elite',serif;
+  --font-v:'VT323',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;background:var(--black)}
+body{font-family:var(--font);background:var(--black);color:var(--green);line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px);pointer-events:none;z-index:9999}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,0.65) 100%);pointer-events:none;z-index:9998}
+
+nav{position:sticky;top:0;z-index:1000;background:var(--black);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-logo{font-family:var(--font-v);font-size:22px;color:var(--green);padding:9px 18px;border-right:1px solid var(--line);white-space:nowrap;display:flex;align-items:center;text-shadow:0 0 10px var(--green)}
+.nb{background:none;border:none;cursor:pointer;font-family:var(--font);font-size:11px;color:rgba(57,255,90,0.45);padding:9px 13px;border-right:1px solid var(--line);text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap;transition:all .15s}
+.nb:hover{background:var(--green-faint);color:var(--green);text-shadow:0 0 8px var(--green)}
+.nav-clock{margin-left:auto;font-family:var(--font-v);font-size:20px;color:var(--green);padding:9px 16px;border-left:1px solid var(--line);display:flex;align-items:center;text-shadow:0 0 8px var(--green);white-space:nowrap}
+
+.wrap{width:min(1100px,calc(100% - 32px));margin:0 auto}
+.ps{padding:70px 0;border-bottom:1px solid var(--line)}
+
+#cover{min-height:calc(100vh - 43px);display:flex;align-items:center;border-bottom:2px solid var(--green);padding:0}
+.cvg{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:center;padding:60px 0}
+.cv-tag{font-size:10px;color:var(--green-dim);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px}
+.cv-tag::before{content:'> '}
+.cv-h1{font-family:var(--font-d);font-size:clamp(44px,7vw,86px);line-height:.94;color:var(--green);text-shadow:0 0 30px rgba(57,255,90,0.35),0 0 60px rgba(57,255,90,0.12);margin-bottom:22px}
+.cv-h1 .am{color:var(--amber);text-shadow:0 0 20px rgba(255,184,48,0.45)}
+.cv-sub{font-size:14.5px;color:rgba(57,255,90,0.68);max-width:520px;margin-bottom:18px;line-height:1.75}
+.cv-aut{font-size:11px;color:var(--green-dim);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:24px;border-left:3px solid var(--green-dim);padding-left:12px}
+.cv-disc{padding:14px 16px;border:1px solid rgba(255,184,48,0.38);background:rgba(255,184,48,0.04);font-size:12.5px;color:var(--amber);line-height:1.65;max-width:520px}
+.cv-disc strong{display:block;margin-bottom:3px;font-size:11px;letter-spacing:0.07em}
+.cv-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.bp{background:var(--green);color:var(--black);border:none;cursor:pointer;font-family:var(--font);font-size:12px;font-weight:700;padding:11px 20px;letter-spacing:0.05em;text-transform:uppercase;transition:all .15s}
+.bp:hover{background:var(--amber);box-shadow:0 0 18px rgba(255,184,48,0.4)}
+.bs{background:none;color:var(--green);border:1px solid var(--line);cursor:pointer;font-family:var(--font);font-size:12px;padding:11px 20px;letter-spacing:0.05em;text-transform:uppercase;transition:all .15s}
+.bs:hover{border-color:var(--green);background:var(--green-faint)}
+
+.hud{border:1px solid var(--line);background:var(--black);overflow:hidden}
+.hb{background:var(--grey);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:10px;color:rgba(57,255,90,0.45);letter-spacing:0.06em;text-transform:uppercase}
+.hbd{padding:14px;display:grid;gap:9px}
+.ha{border-left:3px solid var(--red);padding:9px 12px;background:rgba(255,60,60,0.04)}
+.ha-s{font-size:9px;color:var(--red);letter-spacing:0.1em;margin-bottom:4px}
+.ha-t{font-size:12.5px;color:var(--white);line-height:1.4}
+.hc{background:rgba(0,0,0,0.5);padding:10px;font-size:11px;color:rgba(57,255,90,0.7);white-space:pre;overflow-x:auto;line-height:1.55;border:1px solid var(--grey)}
+.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.hst{border:1px solid var(--grey);padding:9px;text-align:center}
+.hsl{font-size:9px;color:var(--green-dim);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px}
+.hsv{font-family:var(--font-v);font-size:26px;color:var(--green);text-shadow:0 0 7px var(--green)}
+.hss{font-size:10px;color:var(--green-dim);margin-top:2px;line-height:1.3}
+
+.sh{margin-bottom:38px}
+.st{font-size:10px;color:var(--green-dim);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:9px}
+.st::before{content:'// '}
+h2{font-family:var(--font-d);font-size:clamp(26px,4.5vw,48px);color:var(--green);line-height:1;letter-spacing:0.02em;margin-bottom:11px;text-shadow:0 0 18px rgba(57,255,90,0.2)}
+h2 .hl{color:var(--amber)}
+.sd{font-size:14px;color:rgba(57,255,90,0.58);max-width:660px;line-height:1.75}
+
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ga{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+
+.card{border:1px solid var(--line);padding:20px;background:var(--green-faint);transition:border-color .15s}
+.card:hover{border-color:rgba(57,255,90,0.42)}
+.ca{border-color:rgba(255,184,48,0.28);background:rgba(255,184,48,0.04)}
+.cr{border-color:rgba(255,60,60,0.28);background:rgba(255,60,60,0.04)}
+.cb{border-color:rgba(60,240,255,0.28);background:rgba(60,240,255,0.04)}
+.card h3{font-family:var(--font-d);font-size:16px;color:var(--green);margin-bottom:9px;letter-spacing:0.02em}
+.card p{font-size:13.5px;color:rgba(57,255,90,0.6);line-height:1.68}
+.card ul{margin:8px 0 0 15px;color:rgba(57,255,90,0.6);font-size:12.5px}
+.card ul li{margin-bottom:4px}
+
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;padding:3px 9px;border:1px solid;margin-bottom:11px;font-family:var(--font)}
+.tg{color:var(--green);border-color:var(--green);background:rgba(57,255,90,0.07)}
+.ta{color:var(--amber);border-color:var(--amber);background:rgba(255,184,48,0.07)}
+.tr{color:var(--red);border-color:var(--red);background:rgba(255,60,60,0.07)}
+.tb{color:var(--blue);border-color:var(--blue);background:rgba(60,240,255,0.07)}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.chip{font-size:10px;color:rgba(57,255,90,0.45);border:1px solid var(--grey);padding:2px 7px;letter-spacing:0.05em;text-transform:uppercase}
+
+.tblw,.ctblw{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line)}
+.tblw .tbl,.ctblw .ctbl{min-width:720px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{font-size:10px;letter-spacing:0.09em;text-transform:uppercase;color:var(--green-dim);border-bottom:1px solid var(--line);padding:9px 13px;text-align:left;font-weight:700}
+.tbl td{padding:11px 13px;border-bottom:1px solid var(--grey);color:rgba(57,255,90,0.68);vertical-align:top}
+.tbl tr:hover td{background:var(--green-faint);color:var(--green)}
+.tbl .gv{color:var(--green);font-weight:700;font-family:var(--font-v);font-size:14px}
+.tbl .bv{color:var(--white);font-weight:700}
+
+.meter{height:5px;background:var(--grey);margin-top:7px}
+.meter span{display:block;height:100%;background:var(--green);box-shadow:0 0 5px var(--green)}
+
+.bq{border-left:3px solid var(--green);padding:16px 18px;background:var(--green-faint);font-size:14.5px;color:rgba(57,255,90,0.82);line-height:1.75;font-style:italic}
+.bq cite{display:block;margin-top:9px;font-size:10px;color:var(--green-dim);font-style:normal;letter-spacing:0.06em}
+
+.code{background:rgba(0,0,0,0.75);border:1px solid var(--grey);padding:16px 18px;font-size:12px;color:rgba(57,255,90,0.78);white-space:pre-wrap;line-height:1.62;overflow-x:auto}
+.ca2{color:var(--amber)}.cr2{color:var(--red)}.cb2{color:var(--blue)}.cd{color:var(--green-dim)}
+
+.rm{border-top:1px solid var(--grey);padding:22px 0;display:grid;grid-template-columns:54px 1fr}
+.rm-n{font-family:var(--font-v);font-size:34px;color:var(--green-dim);padding-right:14px;border-right:1px solid var(--grey);display:flex;align-items:flex-start;padding-top:2px}
+.rm-b{padding-left:18px}
+.rm-b h4{font-family:var(--font-d);font-size:16px;color:var(--green);margin-bottom:7px}
+.rm-b p{font-size:13px;color:rgba(57,255,90,0.58);line-height:1.68;margin-bottom:9px}
+
+.pb{border-top:1px solid var(--grey);padding:14px 0;display:flex;gap:14px}
+.pb-n{font-family:var(--font-v);font-size:22px;color:var(--green-dim);min-width:30px;padding-top:2px}
+.pb-c h5{font-family:var(--font-d);font-size:14px;color:var(--green);margin-bottom:4px}
+.pb-c p{font-size:12.5px;color:rgba(57,255,90,0.58);line-height:1.65}
+
+.sc{border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px}
+.sc-n{font-family:var(--font-d);font-size:15px;color:var(--green)}
+.sc-i{font-size:10px;color:var(--green-dim);letter-spacing:0.07em;text-transform:uppercase}
+.sc-p{font-size:12px;color:rgba(57,255,90,0.58);line-height:1.58}
+
+.sac{border:1px solid var(--line);padding:16px}
+.sal{font-size:10px;color:var(--green-dim);letter-spacing:0.09em;text-transform:uppercase;margin-bottom:5px}
+.sav{font-family:var(--font-v);font-size:26px;color:var(--green);text-shadow:0 0 7px var(--green);margin-bottom:3px}
+.san{font-size:12px;color:rgba(57,255,90,0.5);line-height:1.58}
+
+.tl{border-top:1px solid var(--grey);padding:14px 0;display:grid;grid-template-columns:95px 1fr}
+.tlt{font-family:var(--font-v);font-size:21px;color:var(--green);text-shadow:0 0 7px var(--green);padding-right:14px;border-right:1px solid var(--grey)}
+.tlb{padding-left:18px}
+.tlb h4{font-family:var(--font-d);font-size:14px;color:var(--green);margin-bottom:4px}
+.tlb p{font-size:12.5px;color:rgba(57,255,90,0.58);line-height:1.65}
+
+.toc{border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr)}
+.ti{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--grey);border-right:1px solid var(--grey);cursor:pointer;transition:background .15s;font-size:12.5px;color:rgba(57,255,90,0.6)}
+.ti:hover{background:var(--green-faint);color:var(--green)}
+.ti:nth-child(even){border-right:none}
+.ti-n{font-family:var(--font-v);font-size:17px;color:var(--green-dim);min-width:26px}
+
+.warn{border:1px solid rgba(255,184,48,0.42);padding:13px 16px;background:rgba(255,184,48,0.04);font-size:13px;color:var(--amber);line-height:1.65;display:flex;gap:10px}
+.info{border:1px solid rgba(57,255,90,0.28);padding:13px 16px;background:rgba(57,255,90,0.04);font-size:13px;color:rgba(57,255,90,0.78);line-height:1.65;display:flex;gap:10px}
+.wi{flex-shrink:0;font-size:16px}
+
+.ascii{background:var(--black);border:1px solid var(--grey);padding:16px;font-size:11px;color:rgba(57,255,90,0.65);white-space:pre;overflow-x:auto;line-height:1.48}
+
+.tool{display:inline-block;font-size:10.5px;padding:3px 8px;margin:2px;border:1px solid}
+.t-g{color:var(--green);border-color:var(--green-dim)}
+.t-a{color:var(--amber);border-color:rgba(255,184,48,0.35)}
+.t-r{color:var(--red);border-color:rgba(255,60,60,0.35)}
+.t-b{color:var(--blue);border-color:rgba(60,240,255,0.35)}
+
+.ctbl{width:100%;border-collapse:collapse;font-size:12px}
+.ctbl th{padding:9px 11px;font-size:10px;text-transform:uppercase;letter-spacing:0.09em;color:var(--green-dim);border-bottom:1px solid var(--line);text-align:left}
+.ctbl td{padding:10px 11px;border-bottom:1px solid var(--grey);color:rgba(57,255,90,0.62);vertical-align:top}
+.ctbl td:first-child{color:var(--white);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:0.05em}
+.ctbl tr:hover td{background:var(--green-faint)}
+
+footer{padding:34px 0 56px;border-top:2px solid var(--green);text-align:center}
+.fl{font-family:var(--font-d);font-size:20px;color:var(--green);text-shadow:0 0 18px rgba(57,255,90,0.45);margin-bottom:7px;letter-spacing:0.06em}
+.fs{font-size:11px;color:var(--green-dim);margin-bottom:14px;letter-spacing:0.06em}
+.fn{font-size:11px;color:var(--green-dim);max-width:540px;margin:0 auto;line-height:1.65}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.cur{display:inline-block;width:9px;height:1em;background:var(--green);vertical-align:bottom;animation:blink 1s step-start infinite}
+
+@media(max-width:900px){.cvg,.g3,.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.toc{grid-template-columns:1fr}.ti{border-right:none}.cvg{gap:24px;padding:40px 0}.nav-clock{padding:9px 12px;font-size:18px}}
+@media(max-width:700px){#cover{min-height:auto}.wrap{width:min(1100px,calc(100% - 20px))}.ps{padding:48px 0}.cv-h1{font-size:clamp(34px,12vw,58px)}.cv-sub,.sd,.card p,.bq,.info,.warn,.tbl td,.ctbl td{font-size:13px}.nav-logo{padding:9px 12px;font-size:18px}.nav-clock{display:none}.pb{flex-direction:column}.pb-n{min-width:0}.sc,.sac,.card{padding:16px}.toc,.g2,.g3,.g4,.ga,.hs,.cvg{grid-template-columns:1fr}.toc .ti:last-child{border-bottom:none}.tbl th,.tbl td,.ctbl th,.ctbl td{padding:9px 10px}.rm{grid-template-columns:40px 1fr}.tl{grid-template-columns:70px 1fr}.tlt{font-size:18px}.tlb{padding-left:12px}.rm-b{padding-left:12px}.nb{padding:9px 8px;font-size:10px}.cv-disc,.cv-sub{max-width:none}}
+@media(max-width:420px){html{font-size:15px}.bp,.bs{width:100%;text-align:center}.cv-btns{flex-direction:column}.tag,.chip,.tool{word-break:break-word}.ascii,.code,.hc{font-size:10px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">[MBS//SOC]</div>
+    <button class="nb" onclick="go('cover')">início</button>
+    <button class="nb" onclick="go('intro')">índice</button>
+    <button class="nb" onclick="go('niveis')">níveis</button>
+    <button class="nb" onclick="go('rotina')">rotina</button>
+    <button class="nb" onclick="go('carreira')">carreira</button>
+    <button class="nb" onclick="go('salarios')">salários</button>
+    <button class="nb" onclick="go('frameworks')">frameworks</button>
+    <button class="nb" onclick="go('conteudos')">conteúdos</button>
+    <button class="nb" onclick="go('certs')">certs</button>
+    <button class="nb" onclick="go('ferramentas')">ferramentas</button>
+    <button class="nb" onclick="go('playbook')">playbook</button>
+    <button class="nb" onclick="go('burnout')">saúde</button>
+    <button class="nb" onclick="go('referencias')">recursos</button>
+    <button class="nb" onclick="go('ascii')">bônus</button>
+    <div class="nav-clock" id="clock">00:00:00</div>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="wrap cvg">
+    <div>
+      <div class="cv-tag">Manual de Carreira em Segurança // 2026 Edition</div>
+      <h1 class="cv-h1">SOC<br><span class="am">N1 → N2<br>→ N3 &amp;<br>CSIRT</span></h1>
+      <p class="cv-sub">Tudo que você precisa saber para entrar, crescer e sobreviver no Security Operations Center — com frameworks reais, salários, cargos, conteúdos e honestidade sobre a vida em turnos com café frio.</p>
+      <div class="cv-aut">MARIANA BS — CYBERSECURITY ENGINEER</div>
+      <div class="cv-disc">
+        <strong>// AVISO IMPORTANTE — LEIA ISSO PRIMEIRO</strong>
+        Este manual <strong>não é bala de prata</strong>. É um norte — um mapa para quem quer entender a carreira em SOC. Cada empresa organiza os níveis diferente. O mercado muda. Você muda. Adapte sempre.
+      </div>
+      <div class="cv-btns">
+        <button class="bp" onclick="go('intro')">COMEÇAR LEITURA</button>
+        <button class="bs" onclick="go('niveis')">VER OS NÍVEIS</button>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="hb"><span>SOC-MONITOR // AO VIVO</span><span id="clock2">00:00:00</span></div>
+      <div class="hbd">
+        <div class="ha"><div class="ha-s">!! SEVERIDADE CRÍTICA — FILA ABERTA</div><div class="ha-t">Lateral movement via PsExec detectado em host crítico</div></div>
+        <div class="hc">src_ip=10.0.4.22
+user=admin_corp
+process=psexec.exe > cmd.exe
+mitre=T1570 / T1021.002
+risk_score=94
+action=ESCALAR_N2_IMEDIATO</div>
+        <div class="hs">
+          <div class="hst"><div class="hsl">alertas/dia</div><div class="hsv" style="color:var(--red)">427</div><div class="hss">média real</div></div>
+          <div class="hst"><div class="hsl">falso positivo</div><div class="hsv" style="color:var(--amber)">62%</div><div class="hss">dor clássica</div></div>
+          <div class="hst"><div class="hsl">MTTD bom</div><div class="hsv">&lt;15m</div><div class="hss">time to detect</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ÍNDICE -->
+<div id="intro" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">índice</div><h2>O que você vai <span class="hl">encontrar aqui</span></h2><p class="sd">Um manual técnico, humano e direto ao ponto. Sem enrolação. Sem coach de LinkedIn prometendo o que não existe. <span class="cur"></span></p></div>
+    <div class="toc">
+      <div class="ti" onclick="go('niveis')"><span class="ti-n">01</span>O que são N1, N2, N3 e CSIRT</div>
+      <div class="ti" onclick="go('rotina')"><span class="ti-n">02</span>A rotina real de cada nível</div>
+      <div class="ti" onclick="go('carreira')"><span class="ti-n">03</span>Trilha de carreira e cargos</div>
+      <div class="ti" onclick="go('salarios')"><span class="ti-n">04</span>Salários (Glassdoor 2026)</div>
+      <div class="ti" onclick="go('frameworks')"><span class="ti-n">05</span>Frameworks obrigatórios</div>
+      <div class="ti" onclick="go('conteudos')"><span class="ti-n">06</span>O que estudar em cada nível</div>
+      <div class="ti" onclick="go('certs')"><span class="ti-n">07</span>Certificações recomendadas</div>
+      <div class="ti" onclick="go('ferramentas')"><span class="ti-n">08</span>Ferramentas do mercado</div>
+      <div class="ti" onclick="go('playbook')"><span class="ti-n">09</span>Playbook de incidente (exemplo)</div>
+      <div class="ti" onclick="go('burnout')"><span class="ti-n">10</span>Saúde mental no SOC</div>
+      <div class="ti" onclick="go('referencias')"><span class="ti-n">11</span>Recursos e referências gratuitas</div>
+      <div class="ti" onclick="go('ascii')"><span class="ti-n">12</span>Bônus: ASCII art e humor</div>
+    </div>
+  </div>
+</div>
+
+<!-- NÍVEIS -->
+<div id="niveis" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">estrutura</div><h2>N1, N2, N3 e CSIRT — <span class="hl">quem faz o quê</span></h2><p class="sd"><strong style="color:var(--green)">Nível operacional ≠ senioridade.</strong> N1, N2 e N3 descrevem o tipo de atuação, não a experiência. Dá pra ter sênior em N1 e júnior em N3. Entendeu? Bora.</p></div>
+    <div class="g4" style="margin-bottom:30px">
+      <div class="card"><div class="tag tg">N1 // Tier 1</div><h3>Monitoramento &amp; Triagem</h3><p>Primeira linha. Olha tudo, filtra o que importa, aplica playbooks e escala. É o volume, o ritmo e o café frio.</p><div class="chips"><span class="chip">SIEM</span><span class="chip">Alertas</span><span class="chip">Triagem</span><span class="chip">Playbook</span></div></div>
+      <div class="card ca"><div class="tag ta">N2 // Tier 2</div><h3>Investigação &amp; Correlação</h3><p>Pega o que o N1 escalou e vai fundo. Correlaciona eventos, valida hipóteses, analisa múltiplas fontes.</p><div class="chips"><span class="chip">Análise</span><span class="chip">EDR</span><span class="chip">CTI</span><span class="chip">Correlação</span></div></div>
+      <div class="card cr"><div class="tag tr">N3 // Tier 3</div><h3>Especialização &amp; Hunting</h3><p>Faz tuning, caça ameaças sem alerta prévio, desenvolve regras de detecção, atua nos casos mais complexos.</p><div class="chips"><span class="chip">Hunting</span><span class="chip">Detection Eng.</span><span class="chip">Tuning</span><span class="chip">Forense</span></div></div>
+      <div class="card cb"><div class="tag tb">CSIRT</div><h3>Resposta a Incidentes</h3><p>Quando o bicho pegou de verdade. Contenção, erradicação, recuperação, análise pós-incidente e comunicação.</p><div class="chips"><span class="chip">Contenção</span><span class="chip">DFIR</span><span class="chip">Erradicação</span><span class="chip">RCA</span></div></div>
+    </div>
+    <div class="ctblw">
+    <table class="ctbl">
+      <thead><tr><th>Critério</th><th style="color:var(--green)">N1</th><th style="color:var(--amber)">N2</th><th style="color:var(--red)">N3</th><th style="color:var(--blue)">CSIRT</th></tr></thead>
+      <tbody>
+        <tr><td>Foco</td><td>Volume e triagem</td><td>Investigação</td><td>Detecção avançada</td><td>Resposta ativa</td></tr>
+        <tr><td>Fontes</td><td>SIEM, dashboards</td><td>SIEM+EDR+NetFlow</td><td>Todas + telemetria raw</td><td>Forense + logs brutos</td></tr>
+        <tr><td>Autonomia</td><td>Baixa (segue playbook)</td><td>Média (interpreta)</td><td>Alta (cria regras)</td><td>Alta (decide ação)</td></tr>
+        <tr><td>Isolamento de host</td><td>Não — escala</td><td>Pode recomendar</td><td>Valida e decide</td><td>Executa diretamente</td></tr>
+        <tr><td>Threat Intelligence</td><td>Consulta IoC básico</td><td>Correlaciona TTPs</td><td>Produz TI interna</td><td>Consume e aplica</td></tr>
+        <tr><td>Malware Analysis</td><td>Não</td><td>Superficial (sandbox)</td><td>Estático/dinâmico</td><td>Análise de impacto</td></tr>
+        <tr><td>Comunicação</td><td>Ticket de escalação</td><td>Relatório técnico</td><td>Boletim de detecção</td><td>Executivo + RCA</td></tr>
+        <tr><td>Plantão</td><td>Sim (24×7)</td><td>Geralmente sim</td><td>Sobreaviso eventual</td><td>On-call permanente</td></tr>
+        <tr><td>Métricas</td><td>MTTD, FP%, SLA</td><td>% incidentes corretos</td><td>Coverage, hunting hits</td><td>MTTR, % contenção</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div style="margin-top:20px" class="info"><span class="wi">ℹ</span><div>Em startups e empresas menores, uma pessoa acumula N1+N2+N3+CSIRT+DevOps+Compliance+suporte ao CEO. Isso se chama <strong>caos organizado</strong> e é muito comum no Brasil. Beba água.</div></div>
+  </div>
+</div>
+
+<!-- ROTINA -->
+<div id="rotina" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">dia a dia</div><h2>A rotina <span class="hl">real</span> de cada nível</h2><p class="sd">Esqueça os vídeos do YouTube com telas de hacker bonitas. Na prática, é assim que o dia vai.</p></div>
+    <div class="g2">
+      <div>
+        <div class="tag tg" style="margin-bottom:14px">N1 // Turno de 8h</div>
+        <div class="tl"><div class="tlt">07:00</div><div class="tlb"><h4>Shift handover</h4><p>Lê relatório do turno anterior. Identifica hosts isolados, incidentes abertos e backlog acumulado.</p></div></div>
+        <div class="tl"><div class="tlt">08:30</div><div class="tlb"><h4>Triagem massiva</h4><p>Abre a fila. Classifica alertas. Fecha falso positivo com contexto documentado. Repete. Repete. Repete.</p></div></div>
+        <div class="tl"><div class="tlt">11:15</div><div class="tlb"><h4>Alerta suspeito</h4><p>Algo diferente chegou. Consulta playbook. Verifica IoC. Confirma padrão. Escala para N2 com contexto.</p></div></div>
+        <div class="tl"><div class="tlt">14:00</div><div class="tlb"><h4>Atualização de casos</h4><p>Registra observações, fecha tickets resolvidos, atualiza status dos casos em andamento.</p></div></div>
+        <div class="tl" style="border-bottom:none"><div class="tlt">15:00</div><div class="tlb"><h4>Prepara handover</h4><p>Documenta o que aconteceu. Deixa contexto claro para o próximo analista. O ciclo recomeça.</p></div></div>
+      </div>
+      <div>
+        <div class="tag tb" style="margin-bottom:14px">CSIRT // Dia de incidente ativo</div>
+        <div class="tl"><div class="tlt">03:47</div><div class="tlb"><h4>OnCall dispara</h4><p>Ransomware detectado em servidor de arquivos. N2 acionou. CSIRT entra na bridge de crise.</p></div></div>
+        <div class="tl"><div class="tlt">04:10</div><div class="tlb"><h4>Contenção imediata</h4><p>Isola hosts afetados. Bloqueia C2. Solicita snapshot antes de qualquer ação destrutiva.</p></div></div>
+        <div class="tl"><div class="tlt">05:30</div><div class="tlb"><h4>Análise de escopo</h4><p>Mapeia impacto. Quantifica sistemas. Identifica patient zero e vetor inicial de entrada.</p></div></div>
+        <div class="tl"><div class="tlt">08:00</div><div class="tlb"><h4>Brief executivo</h4><p>Comunica impacto ao C-Level em linguagem não técnica. Apresenta cenários e recomendações.</p></div></div>
+        <div class="tl" style="border-bottom:none"><div class="tlt">12:00+</div><div class="tlb"><h4>Erradicação &amp; RCA</h4><p>Limpa ambiente comprometido. Root Cause Analysis. Relatório pós-incidente completo.</p></div></div>
+      </div>
+    </div>
+    <div style="margin-top:24px" class="bq">"O analista N1 é o detetive que vira cão farejador de trilhas digitais. O CSIRT é o bombeiro que apaga incêndio às 4 da manhã e ainda tem que escrever o relatório de ocorrência pro seguro. Ambos são heróis sem capa — e com olheiras."<cite>// Realidade operacional, toda operação SOC do Brasil</cite></div>
+  </div>
+</div>
+
+<!-- CARREIRA -->
+<div id="carreira" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">trilha</div><h2>Carreira <span class="hl">completa</span></h2><p class="sd">Da primeira análise de alerta até a liderança técnica. Isso é um mapa, não GPS com voz de autoridade.</p></div>
+    <div class="warn" style="margin-bottom:28px"><span class="wi">⚠</span><div>Cada empresa tem hierarquia diferente, alguns pulam níveis, outros criam novos. E, principalmente, <strong>tier não é patente de senioridade</strong>: dá para existir N1 júnior, pleno ou sênior; N2 júnior, pleno ou sênior; e N3 idem. Use isso como mapa de atuação, não como régua fixa de experiência.</div></div>
+    <div style="max-width:660px;margin:0 auto 42px">
+      <div class="rm"><div class="rm-n">01</div><div class="rm-b"><div class="tag tg" style="margin-bottom:7px">Exemplo de entrada</div><h4>Analista SOC N1 — possibilidade comum, não regra</h4><p>Muita gente começa em N1 com monitoramento, triagem básica e playbooks. Mas isso não significa que todo N1 seja júnior: existem operações com N1 pleno ou sênior, especialmente quando o Tier 1 exige alta autonomia, contato com cliente ou ambiente crítico.</p><div class="chips"><span class="chip">Exemplo frequente</span><span class="chip">SIEM</span><span class="chip">Windows/Linux</span><span class="chip">Redes</span></div></div></div>
+      <div class="rm"><div class="rm-n">02</div><div class="rm-b"><div class="tag ta" style="margin-bottom:7px">Progressão possível</div><h4>N1 pleno, N2 júnior, N2 pleno ou outras combinações</h4><p>A progressão real não é linear em toda empresa. Você pode ter autonomia enorme em N1, ou entrar em N2 ainda desenvolvendo profundidade investigativa. O tier descreve escopo operacional. A senioridade descreve repertório, autonomia e impacto.</p><div class="chips"><span class="chip">Autonomia</span><span class="chip">Correlação</span><span class="chip">EDR</span><span class="chip">CTI básica</span></div></div></div>
+      <div class="rm"><div class="rm-n">03</div><div class="rm-b"><div class="tag ta" style="margin-bottom:7px">Especialização crescente</div><h4>N2 ou N3 com diferentes níveis de experiência</h4><p>Investigação profunda, análise multi-fonte, detecção de TTPs e tuning costumam aparecer mais em N2/N3. Ainda assim, pode existir N3 júnior em trilha de hunting ou detection engineering, assim como N1 sênior em operações maduras e de alto volume.</p><div class="chips"><span class="chip">ATT&amp;CK</span><span class="chip">Hunting</span><span class="chip">Detection Eng.</span><span class="chip">Escopo ≠ cargo</span></div></div></div>
+      <div class="rm"><div class="rm-n">04</div><div class="rm-b"><div class="tag tr" style="margin-bottom:7px">Especialista</div><h4>Threat Hunter / Detection Engineer / DFIR</h4><p>Foco profundo em uma especialidade. Não é gerência — é excelência técnica. O mercado paga muito bem por quem domina uma dessas áreas de verdade.</p><div class="chips"><span class="chip">5–10 anos</span><span class="chip">Malware Analysis</span><span class="chip">YARA/Sigma</span><span class="chip">Forense</span></div></div></div>
+      <div class="rm"><div class="rm-n">05</div><div class="rm-b"><div class="tag tb" style="margin-bottom:7px">Liderança</div><h4>SOC Lead / CSIRT Lead / Security Manager</h4><p>Define processos, métricas, interface com negócio. Ainda técnico, mas com responsabilidade sobre pessoas e entrega.</p><div class="chips"><span class="chip">7–12 anos</span><span class="chip">Gestão</span><span class="chip">Métricas</span><span class="chip">GRC</span></div></div></div>
+      <div class="rm" style="border-bottom:1px solid var(--grey)"><div class="rm-n">06</div><div class="rm-b"><div class="tag ta" style="margin-bottom:7px">C-Level</div><h4>CISO / Head of Security / Security Architect</h4><p>Estratégia, orçamento, board, regulatório (LGPD, ISO 27001, NIST CSF). Menos teclado, mais PowerPoint. Os melhores CISOs ainda sabem ler um log.</p><div class="chips"><span class="chip">10+ anos</span><span class="chip">Negócios</span><span class="chip">Regulatório</span><span class="chip">Liderança</span></div></div></div>
+    </div>
+    <h3 style="font-family:var(--font-d);color:var(--green);margin-bottom:14px;font-size:17px">Cargos reais em vagas brasileiras (2026)</h3>
+    <div class="g3">
+      <div class="card"><div class="tag tg">SOC / Operações</div><ul><li>Analista de Segurança SOC N1</li><li>Analista de Segurança SOC N2</li><li>SOC Analyst</li><li>Analista de Monitoramento de Segurança</li><li>Security Operations Analyst</li><li>Cyber Defense Analyst</li><li>Analista de Detecção e Resposta</li></ul></div>
+      <div class="card cr"><div class="tag tr">CSIRT / DFIR</div><ul><li>Analista de Resposta a Incidentes</li><li>Incident Responder</li><li>DFIR Analyst</li><li>Analista de Forense Digital</li><li>Malware Analyst</li><li>Threat Intelligence Analyst</li><li>CSIRT Specialist</li></ul></div>
+      <div class="card ca"><div class="tag ta">Especialização &amp; Liderança</div><ul><li>Threat Hunter</li><li>Detection Engineer</li><li>Security Engineer (Blue Team)</li><li>SOC Lead / SOC Manager</li><li>Head de Operações de Segurança</li><li>CISO / VP de Segurança</li><li>Security Architect (Blue)</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- SALÁRIOS -->
+<div id="salarios" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">remuneração</div><h2>Salários <span class="hl">2026</span> — Glassdoor Brasil</h2><p class="sd">Valores em BRL/mês. Variam muito por cidade, porte da empresa, setor e se você topou o plantão noturno.</p></div>
+    <div class="warn" style="margin-bottom:24px"><span class="wi">⚠</span><div>Referência de mercado, não garantia. CLT vs PJ faz diferença enorme no líquido. Negocie com dados na mão.</div></div>
+    <div style="overflow-x:auto">
+    <div class="tblw"><table class="tbl">
+      <thead><tr><th>Nível</th><th>Cargo</th><th>Senioridade</th><th>Salário Médio (CLT)</th><th style="min-width:100px">Visual</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag tg" style="margin:0;padding:2px 7px;font-size:9px">N1</span></td><td class="bv">Analista SOC N1</td><td>Júnior</td><td class="gv">R$ 3.500 – R$ 5.500</td><td><div class="meter"><span style="width:24%"></span></div></td></tr>
+        <tr><td><span class="tag tg" style="margin:0;padding:2px 7px;font-size:9px">N1</span></td><td class="bv">Analista SOC N1</td><td>Pleno</td><td class="gv">R$ 5.500 – R$ 8.000</td><td><div class="meter"><span style="width:35%"></span></div></td></tr>
+        <tr><td><span class="tag ta" style="margin:0;padding:2px 7px;font-size:9px">N2</span></td><td class="bv">Analista SOC N2</td><td>Júnior–Pleno</td><td class="gv">R$ 7.000 – R$ 11.000</td><td><div class="meter"><span style="width:47%"></span></div></td></tr>
+        <tr><td><span class="tag ta" style="margin:0;padding:2px 7px;font-size:9px">N2</span></td><td class="bv">Security Analyst N2</td><td>Sênior</td><td class="gv">R$ 11.000 – R$ 16.000</td><td><div class="meter"><span style="width:61%"></span></div></td></tr>
+        <tr><td><span class="tag tr" style="margin:0;padding:2px 7px;font-size:9px">N3</span></td><td class="bv">Threat Hunter / N3</td><td>Sênior</td><td class="gv">R$ 14.000 – R$ 22.000</td><td><div class="meter"><span style="width:73%"></span></div></td></tr>
+        <tr><td><span class="tag tb" style="margin:0;padding:2px 7px;font-size:9px">CSIRT</span></td><td class="bv">IR Analyst</td><td>Pleno</td><td class="gv">R$ 9.000 – R$ 14.000</td><td><div class="meter"><span style="width:55%"></span></div></td></tr>
+        <tr><td><span class="tag tb" style="margin:0;padding:2px 7px;font-size:9px">CSIRT</span></td><td class="bv">DFIR Specialist</td><td>Sênior</td><td class="gv">R$ 15.000 – R$ 25.000</td><td><div class="meter"><span style="width:77%"></span></div></td></tr>
+        <tr><td><span class="tag tr" style="margin:0;padding:2px 7px;font-size:9px">ESPEC.</span></td><td class="bv">Detection Engineer</td><td>Sênior–Staff</td><td class="gv">R$ 16.000 – R$ 28.000</td><td><div class="meter"><span style="width:82%"></span></div></td></tr>
+        <tr><td><span class="tag ta" style="margin:0;padding:2px 7px;font-size:9px">MGMT</span></td><td class="bv">SOC Manager / CSIRT Lead</td><td>Manager</td><td class="gv">R$ 18.000 – R$ 35.000</td><td><div class="meter"><span style="width:90%"></span></div></td></tr>
+        <tr><td><span class="tag ta" style="margin:0;padding:2px 7px;font-size:9px">C-LEVEL</span></td><td class="bv">CISO / Head of Security</td><td>Executivo</td><td class="gv">R$ 30.000 – R$ 80.000+</td><td><div class="meter"><span style="width:100%"></span></div></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="g3" style="margin-top:20px">
+      <div class="sac"><div class="sal">PJ vs CLT</div><div class="sav">+30–45%</div><div class="san">Diferença média PJ. Mas sem FGTS, 13º, férias e plano. Faz a conta antes de assinar.</div></div>
+      <div class="sac"><div class="sal">Remote / Internacional</div><div class="sav">$60k–120k</div><div class="san">USD/ano. Inglês fluente + certs GIAC têm boa demanda em empresas americanas e europeias.</div></div>
+      <div class="sac"><div class="sal">Setor Financeiro</div><div class="sav">+20–40%</div><div class="san">Bancos e fintechs pagam premium. Especialmente para SOC com PCI-DSS, BACEN e fraudes digitais.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FRAMEWORKS -->
+<div id="frameworks" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">conhecimento técnico</div><h2>Frameworks <span class="hl">obrigatórios</span></h2><p class="sd">Se você trabalha em SOC e não conhece esses frameworks, está jogando xadrez sem saber que o tabuleiro existe. Agora você não tem mais desculpa.</p></div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="tag tr">Obrigatório — N1 ao CSIRT</div><h3>MITRE ATT&amp;CK® Framework</h3>
+      <p style="margin-bottom:12px">Base de conhecimento de TTPs de adversários reais. O vocabulário comum do SOC. O mapa da mina. O Duolingo que você deveria usar. <em>attack.mitre.org</em></p>
+      <div class="g4">
+        <div style="border:1px solid var(--grey);padding:11px"><div style="font-size:9px;color:var(--red);letter-spacing:0.08em;margin-bottom:5px">14 TÁTICAS</div><p style="font-size:11.5px;color:rgba(57,255,90,0.6)">Reconhecimento, Acesso Inicial, Execução, Persistência, Escalada, Evasão, Credenciais, Descoberta, Mov. Lateral, Coleta, C2, Exfiltração, Impacto...</p></div>
+        <div style="border:1px solid var(--grey);padding:11px"><div style="font-size:9px;color:var(--green);letter-spacing:0.08em;margin-bottom:5px">500+ TÉCNICAS</div><p style="font-size:11.5px;color:rgba(57,255,90,0.6)">T1059 (Scripting), T1078 (Valid Accounts), T1566 (Phishing)... cada tática com técnicas mapeadas com evidências reais.</p></div>
+        <div style="border:1px solid var(--grey);padding:11px"><div style="font-size:9px;color:var(--amber);letter-spacing:0.08em;margin-bottom:5px">SUB-TÉCNICAS</div><p style="font-size:11.5px;color:rgba(57,255,90,0.6)">T1059.001 (PowerShell), T1059.003 (CMD)... granularidade para tuning preciso de detecção e alertas específicos.</p></div>
+        <div style="border:1px solid var(--grey);padding:11px"><div style="font-size:9px;color:var(--blue);letter-spacing:0.08em;margin-bottom:5px">GRUPOS &amp; MALWARE</div><p style="font-size:11.5px;color:rgba(57,255,90,0.6)">APT28, Lazarus, FIN7, REvil... cada grupo mapeado com TTPs preferidas. Fundamental para CTI e Hunting.</p></div>
+      </div>
+    </div>
+    <div class="ga">
+      <div class="card ca"><div class="tag ta">Defense / N3</div><h3>MITRE D3FEND™</h3><p>O lado azul do ATT&CK. Mapeia técnicas defensivas contra cada técnica de ataque. Harden, Detect, Isolate, Deceive, Evict, Restore. <em>d3fend.mitre.org</em></p></div>
+      <div class="card"><div class="tag tg">Governança / Todos</div><h3>NIST CSF 2.0</h3><p>Atualizado 2024 com nova função GOVERN. 6 funções: Govern, Identify, Protect, Detect, Respond, Recover. O SOC opera daily nas últimas três. <em>nist.gov/cyberframework</em></p></div>
+      <div class="card cr"><div class="tag tr">Resposta / CSIRT</div><h3>NIST SP 800-61 Rev.3</h3><p>Guia de resposta a incidentes. Preparation → Detection → Containment → Eradication → Recovery → Post-Incident. Base de qualquer CSIRT sério. <em>2024</em></p></div>
+      <div class="card ca"><div class="tag ta">Detecção / N3</div><h3>Sigma Rules</h3><p>Linguagem genérica para regras de detecção. Converte para Splunk, Elastic, Sentinel, QRadar. N3 e Detection Engineering precisam dominar. <em>sigma-hq.io</em></p></div>
+      <div class="card cb"><div class="tag tb">CTI / N2-N3</div><h3>STIX / TAXII 2.1</h3><p>STIX é a linguagem para representar CTI. TAXII é o protocolo de transporte. Padrão para troca de inteligência entre plataformas como MISP e OpenCTI.</p></div>
+      <div class="card"><div class="tag tg">Hunting / N3</div><h3>TaHiTI</h3><p>Targeted Hunting integrating Threat Intelligence. Metodologia estruturada para hunting hipótese-driven. Garante que a caça não seja "navegar nos logs com esperança".</p></div>
+      <div class="card cr"><div class="tag tr">Detecção / N1-N2</div><h3>Pyramid of Pain</h3><p>Hash → IP → Domínio → Artefato → Ferramentas → TTPs. Quanto mais alto você detectar, mais dor ao adversário. N3 vive no topo. N1 frequentemente fica no hash.</p></div>
+      <div class="card ca"><div class="tag ta">Ataque / N1-N2</div><h3>Cyber Kill Chain</h3><p>Lockheed Martin. 7 fases: Reconhecimento, Weaponization, Entrega, Exploração, Instalação, C2, Ações. Bom para correlação de campanha.</p></div>
+      <div class="card cb"><div class="tag tb">CTI / N3</div><h3>Diamond Model</h3><p>Adversário, Infraestrutura, Capacidade, Vítima. Modelo de análise para threat intelligence e investigação de campanha. Complementa o ATT&CK perfeitamente.</p></div>
+    </div>
+    <h3 style="font-family:var(--font-d);color:var(--green);margin:24px 0 12px;font-size:17px">Frameworks adicionais relevantes</h3>
+    <div class="ctblw">
+    <table class="ctbl">
+      <thead><tr><th>Framework</th><th>Descrição</th><th>Aplicação SOC</th><th>Nível</th></tr></thead>
+      <tbody>
+        <tr><td>ISO/IEC 27035</td><td>Norma internacional de gestão de incidentes</td><td>Processos CSIRT, políticas de IR</td><td style="color:var(--blue)">CSIRT / Manager</td></tr>
+        <tr><td>VERIS</td><td>Vocabulary for Event Recording (Verizon DBIR)</td><td>Categorização e pós-incidente</td><td style="color:var(--amber)">N2–N3</td></tr>
+        <tr><td>PICERL</td><td>Prepare, Identify, Contain, Eradicate, Recover, LL</td><td>Ciclo de vida de incidentes</td><td style="color:var(--blue)">CSIRT</td></tr>
+        <tr><td>OODA Loop</td><td>Observe, Orient, Decide, Act</td><td>Decisão sob pressão em incidentes</td><td style="color:var(--red)">CSIRT / Lead</td></tr>
+        <tr><td>YARA</td><td>Pattern matching para malware e arquivos</td><td>Hunting, malware, detecção endpoint</td><td style="color:var(--red)">N3 / Malware</td></tr>
+        <tr><td>CIS Controls v8</td><td>18 controles prioritários de segurança</td><td>Baseline defensivo, contexto</td><td style="color:var(--green)">Todos</td></tr>
+        <tr><td>SOC-CMM</td><td>Modelo de maturidade de SOC</td><td>Onde a operação está e onde vai</td><td style="color:var(--amber)">SOC Lead</td></tr>
+        <tr><td>MITRE ENGAGE</td><td>Framework de engajamento com adversário</td><td>Operações de deception e denial</td><td style="color:var(--red)">N3 avançado</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- CONTEÚDOS -->
+<div id="conteudos" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">trilha de estudo</div><h2>O que <span class="hl">estudar</span> em cada nível</h2><p class="sd">Organizado por nível operacional. Mas sem hierarquia rígida — curiosidade não respeita título.</p></div>
+
+    <div class="tag tg" style="margin-bottom:14px">N1 — Base Técnica</div>
+    <div class="g3" style="margin-bottom:30px">
+      <div class="card"><h3>Redes (obrigatório)</h3><ul><li>Modelo OSI e TCP/IP — todos os layers</li><li>TCP, UDP, ICMP — flags, handshakes, anomalias</li><li>DNS (A, MX, CNAME, TXT, PTR) e ataques</li><li>HTTP/HTTPS — métodos, status codes, headers</li><li>Firewall, IDS/IPS — diferenças e logs</li><li>Proxy, WAF — como inspecionam tráfego</li><li>DHCP, ARP, NAT — funcionamento e anomalias</li></ul></div>
+      <div class="card"><h3>Sistemas Operacionais</h3><ul><li>Windows Event IDs: 4624, 4625, 4648, 4672, 4688, 4698, 4720, 7045...</li><li>Windows: Registro, services, startup locations</li><li>Linux: syslog, auth.log, /var/log/*, cron, sudoers</li><li>Processos legítimos vs suspeitos</li><li>Active Directory: estrutura, GPO, LDAP, Kerberos</li><li>PowerShell — execução de scripts, logging</li><li>Linux CLI — grep, awk, sed, find, netstat, ps, lsof</li></ul></div>
+      <div class="card"><h3>Ferramentas N1</h3><ul><li>SIEM — navegar, queries, filtros (SPL/KQL)</li><li>VirusTotal — hash, URL, IP</li><li>AbuseIPDB — reputação de IPs</li><li>URLScan.io — análise de URLs suspeitas</li><li>CyberChef — decodificação, hash</li><li>Wireshark — análise básica de pcap</li><li>Shodan — exposição de ativos</li><li>Case Management — TheHive, ServiceNow</li></ul></div>
+      <div class="card"><h3>Processos e Mindset</h3><ul><li>O que é playbook e como usar corretamente</li><li>Como documentar ticket de forma útil</li><li>Critérios de escalação</li><li>Falso positivo: identificar e documentar</li><li>SLA e métricas: MTTD, MTTR, dwell time</li><li>Shift handover — o que sempre documentar</li></ul></div>
+      <div class="card"><h3>Conceitos de Segurança</h3><ul><li>CIA Triad</li><li>Tipos de malware: vírus, worm, trojan, ransomware, RAT</li><li>Phishing: spear, whaling, vishing, smishing</li><li>Ataques: brute force, credential stuffing, MitM, SQLi, XSS</li><li>IoC vs IoA</li><li>Threat Actor types: APT, cybercrime, insider</li></ul></div>
+      <div class="card ca"><h3>Onde Estudar — Grátis</h3><ul><li>TryHackMe — Blue Team, SOC Level 1</li><li>LetsDefend.io — simulações de SOC</li><li>CyberDefenders.org — challenges</li><li>AttackIQ Academy — ATT&CK grátis</li><li>Microsoft Learn — SC-200 free</li><li>Splunk Free Training</li><li>YouTube: John Hammond, TCM Security</li></ul></div>
+    </div>
+
+    <div class="tag ta" style="margin-bottom:14px">N2 — Investigação Profunda</div>
+    <div class="g3" style="margin-bottom:30px">
+      <div class="card"><h3>Análise e Correlação</h3><ul><li>MITRE ATT&CK — dominar todas as táticas</li><li>Correlação multi-fonte: SIEM+EDR+FW+DNS+NetFlow</li><li>Timeline Analysis</li><li>Pivot: IP → domínio → hash → usuário</li><li>UEBA — conceitos e aplicação</li><li>LOLBins/LOLBas — Living off the Land</li><li>PowerShell ofuscado — análise e decodificação</li><li>Base64, URL encoding, XOR simples</li></ul></div>
+      <div class="card"><h3>EDR e Endpoint Avançado</h3><ul><li>Árvore de processos: injeção, hollowing</li><li>Persistência: Registry Run, Scheduled Tasks, WMI, Services</li><li>Credential Dumping: LSASS, SAM, DCSync, PTH</li><li>Defense Evasion: AMSI bypass, timestomping</li><li>EDR queries por comportamento</li><li>Análise de memória — Volatility básico</li><li>Kerberoasting, AS-REP Roasting</li></ul></div>
+      <div class="card"><h3>Threat Intelligence</h3><ul><li>Ciclo de inteligência completo</li><li>TLP — Traffic Light Protocol</li><li>MISP, OpenCTI, AlienVault OTX, Abuse.ch</li><li>Análise de IoCs e correlação com TTPs</li><li>Threat Actor tracking: grupos, motivações</li><li>STIX/TAXII básico — SDOs e SROs</li></ul></div>
+      <div class="card"><h3>Rede Avançada</h3><ul><li>NetFlow/IPFIX — scanning, exfil, C2</li><li>Beaconing detection — padrões de C2</li><li>DNS over HTTPS (DoH) — evasão e detecção</li><li>TLS fingerprinting — JA3/JA3S</li><li>PCAP intermediário — filtros Wireshark</li><li>DNS tunneling, ICMP tunneling</li></ul></div>
+      <div class="card"><h3>Cloud Security Monitoring</h3><ul><li>AWS CloudTrail — ConsoleLogin, AssumeRole</li><li>Azure Activity Log + Entra ID Sign-In Logs</li><li>GCP Cloud Audit Logs</li><li>MITRE ATT&CK for Cloud</li><li>IAM misconfigurations — vetores cloud</li><li>Container: Docker, Kubernetes básico</li></ul></div>
+      <div class="card ca"><h3>Onde Estudar N2</h3><ul><li>TryHackMe — SOC Level 2, Cyber Defense</li><li>HackTheBox — Blue Team Labs</li><li>Blue Team Labs Online</li><li>Elastic Security Labs — blog técnico</li><li>Red Canary Threat Detection Report</li><li>SANS FOR508 (pago, referência)</li></ul></div>
+    </div>
+
+    <div class="tag tr" style="margin-bottom:14px">N3 — Especialização Avançada</div>
+    <div class="g3" style="margin-bottom:30px">
+      <div class="card"><h3>Threat Hunting</h3><ul><li>Metodologia TaHiTI — hipótese-driven</li><li>Hunting proativo: KQL/SPL/EQL sem alerta</li><li>MITRE Navigator — mapeamento de cobertura</li><li>LOLBins: certutil, regsvr32, mshta, wscript</li><li>Persistência: autorun, WMI subscriptions</li><li>Lateral movement: PsExec, WMI remote, RDP</li><li>Documentação: hipótese → resultado → regra</li></ul></div>
+      <div class="card"><h3>Detection Engineering</h3><ul><li>Sigma — sintaxe completa, conditions, modifiers</li><li>YARA — strings, conditions, metadata</li><li>Tuning — redução de FP sem perda de detecção</li><li>Use case lifecycle: hipótese → regra → deploy</li><li>Coverage gap analysis</li><li>KQL/SPL/EQL avançado</li><li>Detections-as-Code com Git</li></ul></div>
+      <div class="card"><h3>Malware Analysis</h3><ul><li>Análise estática: strings, PE structure, imports</li><li>Análise dinâmica: sandbox (Any.run, Cuckoo)</li><li>Ferramentas: pestudio, DIE, floss, capa</li><li>Scripts maliciosos: PS, VBA, JS</li><li>Packing e obfuscação — identificação</li><li>IOC extraction de amostras</li></ul></div>
+      <div class="card"><h3>Forense Digital</h3><ul><li>Artifacts Windows: $MFT, Prefetch, ShimCache, AmCache, SRUM, LNK, Jump Lists</li><li>Artifacts Linux: bash_history, /proc, /tmp, cron</li><li>Memory forensics: Volatility 3</li><li>Disk forensics: FTK Imager, Autopsy</li><li>Log analysis: Chainsaw, Hayabusa</li><li>Email forensics: headers, phishing artifacts</li></ul></div>
+      <div class="card"><h3>Adversary Emulation</h3><ul><li>Purple Team mindset — Red + Blue juntos</li><li>Atomic Red Team — testes por TTP</li><li>CALDERA — emulação automatizada MITRE</li><li>Entender técnicas ofensivas para melhorar detecção</li><li>Leitura de relatórios de Red Team</li></ul></div>
+      <div class="card cr"><h3>Onde Estudar N3</h3><ul><li>SANS FOR508, FOR610, FOR578</li><li>TCM Security — Practical Malware Analysis</li><li>The DFIR Report — incidentes reais</li><li>Malware Traffic Analysis — malware-traffic-analysis.net</li><li>Mandiant / CrowdStrike / SentinelOne blogs</li><li>OpenSOC — simulação de SOC</li></ul></div>
+    </div>
+
+    <div class="tag tb" style="margin-bottom:14px">CSIRT — Resposta a Incidentes</div>
+    <div class="g3">
+      <div class="card"><h3>Ciclo de Resposta</h3><ul><li>NIST SP 800-61r3 — Preparation → Detection → Containment → Eradication → Recovery → Post-Incident</li><li>Declaração de incidente — critérios</li><li>Runbooks: ransomware, APT, data breach, DDoS</li><li>Contenção: isolamento, desabilitar conta</li><li>Preservação de evidências — requisitos legais</li></ul></div>
+      <div class="card"><h3>Comunicação em Crise</h3><ul><li>Brief executivo — técnico para C-Level</li><li>Comunicação com jurídico e DPO</li><li>Notificação ANPD — prazos LGPD Art. 48</li><li>Comunicação com clientes e parceiros</li><li>War Room facilitation</li><li>Post-Mortem / RCA sem apontar dedos</li></ul></div>
+      <div class="card"><h3>Legal e Regulatório</h3><ul><li>LGPD — Art. 48 e notificação de incidente</li><li>ANPD — como e quando notificar</li><li>Evidência digital e cadeia de custódia</li><li>ISO/IEC 27035 — gestão de incidentes</li><li>Marco Civil da Internet — logs</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICAÇÕES -->
+<div id="certs" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">certificações</div><h2>Certs <span class="hl">recomendadas</span> 2026</h2><p class="sd">Cert não é o fim — é uma prova documentada do que você sabe. Aqui só tem as boas. Verifique sempre a validade nos sites oficiais antes de investir.</p></div>
+    <div class="g3">
+      <div class="sc"><div class="tag tg" style="margin:0">Entrada — N1</div><div class="sc-n">CompTIA Security+</div><div class="sc-i">CompTIA // SY0-701 // válida 2026</div><div style="color:var(--amber);font-size:11px">★★★☆☆ — excelente para primeiro emprego</div><div class="sc-p">Fundamentos amplos. Reconhecida por RHs. Não faz especialista, mas abre porta.</div></div>
+      <div class="sc"><div class="tag tg" style="margin:0">Entrada — Blue Team</div><div class="sc-n">CompTIA CySA+</div><div class="sc-i">CompTIA // CS0-003 // válida 2026</div><div style="color:var(--amber);font-size:11px">★★★★☆ — SOC-focused</div><div class="sc-p">Análise comportamental, IR, CTI. Muito mais aplicada ao SOC do que a Sec+.</div></div>
+      <div class="sc"><div class="tag ta" style="margin:0">N2 — Analyst</div><div class="sc-n">Microsoft SC-200</div><div class="sc-i">Microsoft Security Operations Analyst</div><div style="color:var(--amber);font-size:11px">★★★★☆ — stack Microsoft</div><div class="sc-p">Sentinel, Defender for Endpoint, Defender for Cloud. Muito valorizada no Brasil.</div></div>
+      <div class="sc"><div class="tag ta" style="margin:0">N2 — SIEM</div><div class="sc-n">Splunk Core Certified</div><div class="sc-i">Splunk Inc. // User / Power User</div><div style="color:var(--amber);font-size:11px">★★★★☆ — SIEM specific</div><div class="sc-p">SPL é fundamental para investigação. Se seu SOC usa Splunk, essa cert é quase obrigatória.</div></div>
+      <div class="sc"><div class="tag tr" style="margin:0">N3 — Avançado</div><div class="sc-n">GCIA</div><div class="sc-i">GIAC Certified Intrusion Analyst // SANS SEC503</div><div style="color:var(--amber);font-size:11px">★★★★★ — padrão ouro</div><div class="sc-p">Análise de pacotes, detecção de intrusão, network forensics. Referência mundial.</div></div>
+      <div class="sc"><div class="tag tr" style="margin:0">N3 — CTI</div><div class="sc-n">GCTI</div><div class="sc-i">GIAC Cyber Threat Intelligence // SANS FOR578</div><div style="color:var(--amber);font-size:11px">★★★★★ — CTI / Hunting</div><div class="sc-p">Threat intelligence estruturada, diamond model, análise de adversários.</div></div>
+      <div class="sc"><div class="tag tb" style="margin:0">CSIRT — IR</div><div class="sc-n">GCIH</div><div class="sc-i">GIAC Certified Incident Handler // SANS FOR504</div><div style="color:var(--amber);font-size:11px">★★★★★ — referência mundial</div><div class="sc-p">Handling e contenção de incidentes, forense básica. Uma das melhores certs de IR.</div></div>
+      <div class="sc"><div class="tag tb" style="margin:0">DFIR — Forense</div><div class="sc-n">GCFE</div><div class="sc-i">GIAC Certified Forensic Examiner // SANS FOR500</div><div style="color:var(--amber);font-size:11px">★★★★★ — forense Windows</div><div class="sc-p">Forense Windows, artefatos. Para analistas de DFIR e investigação pós-incidente.</div></div>
+      <div class="sc"><div class="tag ta" style="margin:0">Liderança</div><div class="sc-n">CISSP</div><div class="sc-i">(ISC)² // CBK 2024</div><div style="color:var(--amber);font-size:11px">★★★★★ — gestão / C-Level</div><div class="sc-p">Gestão, risco, arquitetura. Para liderança. Exige 5 anos comprovados. Não é para júnior.</div></div>
+    </div>
+    <div style="margin-top:20px" class="info"><span class="wi">ℹ</span><div>Antes de gastar em cert cara, verifique se sua empresa tem <strong>voucher de patrocínio</strong>. Muitas pagam ou reembolsam. Perguntar não ofende — não perguntar, ofende seu bolso.</div></div>
+  </div>
+</div>
+
+<!-- FERRAMENTAS -->
+<div id="ferramentas" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">arsenal</div><h2>Ferramentas do <span class="hl">mercado</span></h2><p class="sd">O SOC é tão forte quanto suas ferramentas — e a sua capacidade de usá-las. Não existe "melhor ferramenta" universal.</p></div>
+    <div class="g2">
+      <div class="card"><div class="tag tg">SIEM</div><h3>Security Information &amp; Event Management</h3><p style="margin-bottom:10px">Coração do SOC. Centraliza logs, correlaciona eventos, dispara alertas.</p><div class="tool t-g">Splunk Enterprise Security</div><div class="tool t-g">Microsoft Sentinel</div><div class="tool t-g">IBM QRadar</div><div class="tool t-g">Elastic Security</div><div class="tool t-g">Google Chronicle SecOps</div><div class="tool t-g">LogRhythm</div><div class="tool t-g">Wazuh (open source)</div><div class="tool t-g">Graylog</div></div>
+      <div class="card"><div class="tag tb">EDR / XDR</div><h3>Endpoint / Extended Detection &amp; Response</h3><p style="margin-bottom:10px">Visibilidade profunda em endpoint: processo, rede, arquivo, registro.</p><div class="tool t-b">CrowdStrike Falcon</div><div class="tool t-b">Microsoft Defender for Endpoint</div><div class="tool t-b">SentinelOne</div><div class="tool t-b">Palo Alto Cortex XDR</div><div class="tool t-b">Sophos Intercept X</div><div class="tool t-b">VMware Carbon Black</div><div class="tool t-b">Cybereason</div><div class="tool t-b">HarfangLab</div></div>
+      <div class="card ca"><div class="tag ta">Threat Intelligence</div><h3>Plataformas de CTI</h3><p style="margin-bottom:10px">Enriquecimento de IoCs, tracking de grupos, análise de campanhas.</p><div class="tool t-a">MISP (open source)</div><div class="tool t-a">OpenCTI (open source)</div><div class="tool t-a">Recorded Future</div><div class="tool t-a">Mandiant Advantage</div><div class="tool t-a">SOCRadar</div><div class="tool t-a">AlienVault OTX</div><div class="tool t-a">VirusTotal Enterprise</div><div class="tool t-a">Anomali ThreatStream</div></div>
+      <div class="card"><div class="tag tr">SOAR / Automação</div><h3>Security Orchestration, Automation &amp; Response</h3><p style="margin-bottom:10px">Automatiza playbooks e orquestra ações entre ferramentas.</p><div class="tool t-r">Splunk SOAR (Phantom)</div><div class="tool t-r">Microsoft Sentinel Automation</div><div class="tool t-r">Palo Alto XSOAR</div><div class="tool t-r">TheHive + Cortex</div><div class="tool t-r">IBM QRadar SOAR</div><div class="tool t-r">Shuffle (open source)</div><div class="tool t-r">Tines</div></div>
+      <div class="card cr"><div class="tag tr">Forense &amp; IR</div><h3>Análise Forense e Resposta</h3><p style="margin-bottom:10px">Para DFIR, análise de malware e investigações pós-incidente.</p><div class="tool t-r">Volatility 3</div><div class="tool t-r">Autopsy / Sleuth Kit</div><div class="tool t-r">FTK Imager</div><div class="tool t-r">KAPE</div><div class="tool t-r">Chainsaw / Hayabusa</div><div class="tool t-r">Velociraptor</div><div class="tool t-r">REMnux</div><div class="tool t-r">FLARE VM</div></div>
+      <div class="card cb"><div class="tag tb">Network Security Monitoring</div><h3>Análise de Rede</h3><p style="margin-bottom:10px">Captura, análise e detecção via tráfego de rede.</p><div class="tool t-b">Wireshark</div><div class="tool t-b">Zeek (Bro)</div><div class="tool t-b">Suricata (IDS/IPS)</div><div class="tool t-b">Arkime (Moloch)</div><div class="tool t-b">SecurityOnion</div><div class="tool t-b">ntopng</div><div class="tool t-b">Gigamon</div><div class="tool t-b">Darktrace</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLAYBOOK -->
+<div id="playbook" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">na prática</div><h2>Playbook <span class="hl">Ransomware</span> — Exemplo Didático</h2><p class="sd">Exemplo para estudo. Cada organização tem seu próprio playbook adaptado. Adapte, não copie.</p></div>
+    <div class="g2" style="margin-bottom:22px">
+      <div>
+        <div class="tag ta" style="margin-bottom:12px">Fase 1 — Detecção e Validação (N1/N2)</div>
+        <div class="pb"><div class="pb-n">01</div><div class="pb-c"><h5>Alerta no SIEM/EDR</h5><p>Qual processo cria arquivos com extensão anômala? Qual user/host afetado? Há C2 simultâneo?</p></div></div>
+        <div class="pb"><div class="pb-n">02</div><div class="pb-c"><h5>Confirmar comportamento</h5><p>Extensões alteradas (.locked, .akira...), ransom note presente, criptografia em shares de rede.</p></div></div>
+        <div class="pb"><div class="pb-n">03</div><div class="pb-c"><h5>Identificar escopo inicial</h5><p>Quantos hosts? Blast radius? Lateral movement? O backup está íntegro e isolado?</p></div></div>
+        <div class="pb"><div class="pb-n">04</div><div class="pb-c"><h5>Escalar para CSIRT</h5><p>Abrir war room. Informar: o quê, onde, quem afetado, status de contenção, próximos passos.</p></div></div>
+      </div>
+      <div>
+        <div class="tag tb" style="margin-bottom:12px">Fase 2 — Resposta (CSIRT)</div>
+        <div class="pb"><div class="pb-n">05</div><div class="pb-c"><h5>Contenção — Isolamento imediato</h5><p>Isolar hosts. Desabilitar contas comprometidas. Bloquear C2 identificado.</p></div></div>
+        <div class="pb"><div class="pb-n">06</div><div class="pb-c"><h5>Preservação de evidências</h5><p>Snapshot de VMs antes de qualquer ação destrutiva. Memory dump. Preservar logs.</p></div></div>
+        <div class="pb"><div class="pb-n">07</div><div class="pb-c"><h5>Erradicação e análise</h5><p>Remover malware e persistência. Identificar vetor. Corrigir causa raiz antes de restaurar.</p></div></div>
+        <div class="pb"><div class="pb-n">08</div><div class="pb-c"><h5>Recuperação e lições aprendidas</h5><p>Restaurar de backup validado. Monitorar 72h. Post-mortem. Avaliar notificação ANPD (LGPD).</p></div></div>
+      </div>
+    </div>
+    <div class="code"># TTPs mapeadas no MITRE ATT&CK para este incidente:
+<span class="cb2"># ─── Táticas identificadas ───────────────────────────────────</span>
+T1566     <span class="ca2">→ Initial Access</span>     (Phishing / email com attachment)
+T1059.001 <span class="ca2">→ Execution</span>          (PowerShell)
+T1486     <span class="cr2">→ Impact</span>             (Data Encrypted for Impact)  <span class="cd"># ransomware</span>
+T1490     <span class="cr2">→ Impact</span>             (Inhibit System Recovery)
+T1083     <span class="ca2">→ Discovery</span>          (File and Directory Discovery)
+T1021.002 <span class="ca2">→ Lateral Movement</span>   (SMB/Windows Admin Shares)
+T1078     <span class="ca2">→ Persistence</span>        (Valid Accounts)
+T1041     <span class="cr2">→ Exfiltration</span>       (Over C2 Channel)            <span class="cd"># dupla extorsão</span>
+
+<span class="cb2"># ─── Sigma Rule (detecção de criptografia em massa) ──────────</span>
+<span class="cd">title:</span> Mass File Encryption Activity
+<span class="cd">status:</span> test
+<span class="cd">logsource:</span>
+  <span class="cd">product:</span> windows
+  <span class="cd">category:</span> file_event
+<span class="cd">detection:</span>
+  <span class="cd">selection:</span>
+    <span class="cd">TargetFilename|endswith:</span>
+      - <span class="ca2">'.locked'</span> - <span class="ca2">'.akira'</span> - <span class="ca2">'.pay2decrypt'</span> - <span class="ca2">'.encrypted'</span>
+  <span class="cd">timeframe:</span> 30s
+  <span class="cd">condition:</span> selection | count() > 20
+<span class="cd">level:</span> critical</div>
+  </div>
+</div>
+
+<!-- MÉTRICAS -->
+<div class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">métricas</div><h2>O que <span class="hl">medir</span> no SOC</h2><p class="sd">SOC sem métrica é SOC que não sabe se está melhorando. Meça o que importa — não tudo que é fácil de medir.</p></div>
+    <div class="g4">
+      <div class="card"><div class="tag tg">Detecção</div><h3>MTTD</h3><p>Mean Time to Detect. Tempo entre ocorrência e detecção. &lt;15 min é excelente. 2h+ é problema.</p></div>
+      <div class="card ca"><div class="tag ta">Resposta</div><h3>MTTR</h3><p>Mean Time to Respond. Tempo para iniciar ação. SOC maduro: &lt;30 min para críticos.</p></div>
+      <div class="card cr"><div class="tag tr">Contenção</div><h3>MTTC</h3><p>Mean Time to Contain. Tempo até o incidente estar sob controle. Crítico para ransomware.</p></div>
+      <div class="card"><div class="tag tb">Qualidade</div><h3>FP Rate</h3><p>False Positive Rate. &gt;80% = regras mal calibradas. Tuning é trabalho constante.</p></div>
+      <div class="card"><div class="tag tg">Cobertura</div><h3>ATT&amp;CK Coverage</h3><p>% de técnicas ATT&CK que você detecta. SOC maduro: 60%+ das técnicas mais comuns do setor.</p></div>
+      <div class="card ca"><div class="tag ta">Exposição</div><h3>Dwell Time</h3><p>Tempo do atacante no ambiente antes da detecção. Média global: ~16 dias. Bom: &lt;7 dias.</p></div>
+      <div class="card"><div class="tag tg">Operação</div><h3>Escalation Rate</h3><p>% de alertas que chegam ao N2/N3. Alto demais = N1 sem autonomia. Baixo = N1 engolindo.</p></div>
+      <div class="card cr"><div class="tag tr">SLA</div><h3>SLA Compliance</h3><p>% dentro do tempo. Crítico: 15min. Alto: 1h. Médio: 4h. Baixo: 24h. Varia por operação.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SAÚDE MENTAL -->
+<div id="burnout" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">humanidade</div><h2>Saúde mental no <span class="hl">SOC</span></h2><p class="sd">SOC tem um dos maiores índices de burnout em cibersegurança — não porque as pessoas são fracas, mas porque o ambiente, quando mal gerido, consome.</p></div>
+    <div class="g2" style="margin-bottom:24px">
+      <div class="card cr"><div class="tag tr">Fatores de risco</div><h3>O que causa burnout em SOC</h3><ul><li>Turnos noturnos sem compensação justa</li><li>Volume absurdo de alertas sem redução de FP</li><li>Falta de autonomia — "só segue o playbook"</li><li>Ausência de feedback</li><li>Exposição a conteúdo perturbador</li><li>Invisibilidade — só aparece quando deu errado</li><li>Sem perspectiva de crescimento</li><li>Alert fatigue — todos os alertas parecem iguais</li></ul></div>
+      <div class="card"><div class="tag tg">Proteção e equilíbrio</div><h3>O que ajuda a manter-se bem</h3><ul><li>Rotação de funções — não travar sempre em N1</li><li>Reconhecimento real: elogiar boas análises</li><li>Estudar algo fora da rotina operacional</li><li>Limites fora do turno — não checar e-mail na folga</li><li>Comunidade: BsidesXX, H2HC, grupos BR</li><li>Mentoria — receber e oferecer</li><li>Perguntar o "porquê" dos processos</li><li>Saber quando pedir ajuda</li></ul></div>
+    </div>
+    <div class="bq">"O analista SOC carrega a responsabilidade de defender o ambiente 24 horas por dia. Mas nenhuma regra de detecção protege quem a escreve de esgotar-se em silêncio. Cuide de quem cuida. Cuide de si."<cite>// Mariana BS — Be Safe</cite></div>
+    <div style="margin-top:18px" class="info"><span class="wi">ℹ</span><div>CVV: 188 (24h, gratuito). Muitas empresas têm EAP — use. Não é fraqueza, é estratégia de longo prazo.</div></div>
+  </div>
+</div>
+
+<!-- RECURSOS -->
+<div id="referencias" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">recursos</div><h2>Referências e recursos <span class="hl">gratuitos</span></h2><p class="sd">A comunidade de cibersegurança é generosa. O melhor sem custo ou custo baixo.</p></div>
+    <div class="g3">
+      <div class="card"><div class="tag tg">Plataformas</div><ul><li>TryHackMe — Blue Team, SOC Level 1 e 2</li><li>LetsDefend.io — simulação de SOC real</li><li>CyberDefenders.org — challenges</li><li>AttackIQ Academy — ATT&CK grátis</li><li>Microsoft Learn — SC-200 free</li><li>Splunk Free Training</li><li>Elastic Training</li></ul></div>
+      <div class="card ca"><div class="tag ta">Blogs e Relatórios</div><ul><li>The DFIR Report — incidentes reais e TTPs</li><li>Red Canary Threat Detection Report (anual)</li><li>Elastic Security Labs</li><li>CrowdStrike Adversary Intelligence</li><li>Mandiant Threat Intelligence</li><li>Verizon DBIR</li><li>SANS Reading Room</li></ul></div>
+      <div class="card"><div class="tag tg">Ferramentas Open Source</div><ul><li>Wazuh — SIEM/XDR</li><li>Zeek — network monitor</li><li>Suricata — IDS/IPS</li><li>MISP — threat intelligence</li><li>OpenCTI — plataforma CTI</li><li>Velociraptor — DFIR e hunting</li><li>SecurityOnion — suite completa</li></ul></div>
+      <div class="card ca"><div class="tag ta">YouTube / Podcast</div><ul><li>John Hammond — malware e forense</li><li>Gerald Auger (SimplyCyber)</li><li>TCM Security</li><li>13Cubed — forense Windows</li><li>Darknet Diaries — histórias reais</li><li>SANS StormCast — daily briefing</li></ul></div>
+      <div class="card cb"><div class="tag tb">Comunidade Brasileira</div><ul><li>H2HC — Hackers to Hackers Conference</li><li>BsidesXX — SP, Recife, Floripa...</li><li>Grupos Discord e Telegram Blue Team BR</li><li>OWASP Brazil Chapters</li><li>ISACA Brazil Chapter</li><li>WiCyS Brazil</li></ul></div>
+      <div class="card cr"><div class="tag tr">Documentação Oficial</div><ul><li>attack.mitre.org</li><li>d3fend.mitre.org</li><li>nist.gov/cyberframework (CSF 2.0)</li><li>nvd.nist.gov — CVEs</li><li>cve.org</li><li>anpd.gov.br — LGPD</li><li>sigma-hq.io</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ASCII / HUMOR -->
+<div id="ascii" class="ps">
+  <div class="wrap">
+    <div class="sh"><div class="st">bônus</div><h2>A parte que <span class="hl">ninguém esperava</span></h2><p class="sd">Você chegou até aqui. Merece uma pausa.</p></div>
+    <div class="ascii" style="margin-bottom:16px">
+     [ SOC — ESTADOS EMOCIONAIS DO ANALISTA ]
+
+  INÍCIO DO TURNO          MEIO DO TURNO          FIM DO TURNO
+  ┌──────────────┐         ┌──────────────┐        ┌──────────────┐
+  │  ʕ•ᴥ•ʔ       │         │ (╯°□°）╯    │        │  ┐(´ー｀)┌   │
+  │              │  →→→    │  ︵ ┻━┻     │  →→→   │              │
+  │  "Bom dia!"  │         │ "OUTRO FP?!" │        │ "Só mais 1h" │
+  │  427 alertas │         │  319 alertas │        │   88 alertas │
+  └──────────────┘         └──────────────┘        └──────────────┘
+        ↑                        ↑                        ↑
+  Energia: 100%            Energia: 40%             Energia: 8%
+  Café: 0 xícaras          Café: 3 xícaras          Café: 6 xícaras
+  Fé na humanidade: SIM    Fé: talvez               Fé: git stash
+    </div>
+    <div class="ascii" style="margin-bottom:16px">
+       [ ANATOMIA DO ALERTA PERFEITO DO SIEM ]
+
+    ┌──────────────────────────────────────────────────┐
+    │  SEVERIDADE: CRÍTICA   ████████████████  100%   │
+    │  CONFIANÇA:  BAIXA     ████░░░░░░░░░░░░   30%   │
+    │  CONTEXTO:   ZERO      ░░░░░░░░░░░░░░░░    0%   │
+    │  HORA DO ALERTA:       03:47 da manhã           │
+    │  ANALISTA DE PLANTÃO:  você                     │
+    │                                                  │
+    │  DESCRIÇÃO: "Suspicious activity detected"      │
+    │  (a SIEM quando não sabe mais o que dizer)      │
+    └──────────────────────────────────────────────────┘
+                        ↓
+             O analista N1 respira fundo.
+             Abre o MITRE ATT&CK.
+             Bebe o café frio.
+             Faz o trabalho.
+             Isso se chama profissionalismo.
+    </div>
+    <div class="ascii" style="margin-bottom:24px">
+  [ MATURIDADE DO SOC — ESCALA HONESTA ]
+
+  NÍVEL 1  ░░░░░░░░░░  "Temos um SIEM instalado!"
+  NÍVEL 2  ██░░░░░░░░  "O SIEM tem alertas que alguém olha às vezes."
+  NÍVEL 3  ████░░░░░░  "Temos playbooks. Em PDF. Desatualizado. Mas temos."
+  NÍVEL 4  ██████░░░░  "O N2 sabe o que são TTPs. O N1 tá aprendendo."
+  NÍVEL 5  ████████░░  "Fazemos threat hunting com hipótese documentada."
+  NÍVEL 6  ██████████  "Detections-as-code. Purple Team. Coverage mapeada."
+             ↑
+    A maioria dos SOCs no Brasil fica entre 2 e 4.
+    E tudo bem — o caminho importa mais do que o destino.
+    </div>
+    <div class="g2" style="margin-bottom:18px">
+      <div class="bq">"Em N1 você aprende que falso positivo é um mestre disfarçado. Em N2 você aprende que correlação é uma arte. Em N3 você aprende que a ameaça já estava lá. No CSIRT você aprende que às 4h da manhã todo mundo quer que você seja calmo."<cite>// Analista anônimo, em algum war room no Brasil</cite></div>
+      <div class="bq">"O melhor firewall da história ainda está esperando pelo clique do usuário no phishing. Proteja sua mentalidade como protege o perímetro. Com camadas. Sem ponto único de falha."<cite>// Mariana BS — Be Safe</cite></div>
+    </div>
+    <div class="g4">
+      <div class="card" style="text-align:center"><div style="font-size:28px;margin-bottom:7px">☕</div><h3>Lei do Café Frio</h3><p>Todo incidente crítico acontece quando você vai tomar café. Lei universal. Sem exceção.</p></div>
+      <div class="card ca" style="text-align:center"><div style="font-size:28px;margin-bottom:7px">📋</div><h3>Lei do Playbook</h3><p>O cenário que nenhum playbook cobre vai acontecer no seu turno. Documente tudo assim mesmo.</p></div>
+      <div class="card" style="text-align:center"><div style="font-size:28px;margin-bottom:7px">🌙</div><h3>Lei do Plantão</h3><p>Quanto mais tranquilo o dia, mais caótica a madrugada. O SOC tem memória de karma.</p></div>
+      <div class="card cr" style="text-align:center"><div style="font-size:28px;margin-bottom:7px">🔍</div><h3>Lei do Contexto</h3><p>O alerta mais assustador geralmente é o scanner autorizado que ninguém avisou ao SOC.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- FECHAMENTO -->
+<div class="ps" style="text-align:center;border-bottom:none">
+  <div class="wrap" style="max-width:660px;margin:0 auto">
+    <div class="st" style="display:block">// encerramento</div>
+    <h2 style="margin:14px 0 18px">Última mensagem antes de<br><span class="hl">você fechar essa aba</span></h2>
+    <p style="font-size:14.5px;color:rgba(57,255,90,0.65);line-height:1.8;margin-bottom:22px">Carreira em SOC é uma das mais importantes e subvalorizadas de toda a cibersegurança. Você vai fechar muito falso positivo antes de encontrar o incidente real. Vai ter plantão ruim, turno pesado, alerta de madrugada. Mas vai também ser a pessoa que detectou o ataque antes que virasse catástrofe. <strong style="color:var(--green)">Isso importa. Você importa.</strong></p>
+    <p style="font-size:12px;color:var(--green-dim);margin-bottom:22px">Este material foi produzido para a comunidade. Compartilhe com quem está começando. A segurança é coletiva.</p>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+      <button class="bp" onclick="go('cover')">↑ VOLTAR AO TOPO</button>
+      <button class="bs" onclick="go('intro')">VER ÍNDICE</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">MARIANA BS — BE SAFE</div>
+    <div class="fs">CYBERSECURITY ENGINEER // CONTEÚDO EDUCACIONAL PARA A COMUNIDADE</div>
+    <div class="fn">Este material é de uso livre para fins educacionais. Cite a fonte. Versão 2026.<br>Dados salariais referenciados em Glassdoor Brasil e LinkedIn Salary 2026. Valores são estimativas.<br>Este manual não é bala de prata. É apenas um norte para quem quer carreira em SOC.</div>
+  </div>
+</footer>
+
+<script>
+function go(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  var nav=document.querySelector('nav');
+  var nh=nav?nav.offsetHeight:0;
+  var top=el.getBoundingClientRect().top+window.pageYOffset-nh-8;
+  window.scrollTo({top:top,behavior:'smooth'});
+}
+function tick(){
+  var t=new Date().toLocaleTimeString('pt-BR',{hour12:false});
+  var c1=document.getElementById('clock');
+  var c2=document.getElementById('clock2');
+  if(c1)c1.textContent=t;
+  if(c2)c2.textContent=t;
+}
+tick();
+setInterval(tick,1000);
+</script>
+</body>
+</html>
